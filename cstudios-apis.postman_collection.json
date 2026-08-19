@@ -1,0 +1,187 @@
+{
+  "info": {
+    "name": "cStudios Indian Verification APIs",
+    "description": "Official Postman collection for testing cStudios Indian verification & data APIs (UPI, RTO, FASTag, PAN, GSTIN, IFSC, Pincode, IMEI).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      { "key": "key", "value": "X-API-Key", "type": "string" },
+      { "key": "value", "value": "{{API_KEY}}", "type": "string" },
+      { "key": "in", "value": "header", "type": "string" }
+    ]
+  },
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "https://api.cstudio.sbs",
+      "type": "string"
+    },
+    {
+      "key": "API_KEY",
+      "value": "YOUR_API_KEY_HERE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Finance & KYC",
+      "item": [
+        {
+          "name": "Verify UPI ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/upi/verify?upi_id=rahul.s@okhdfcbank",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "upi", "verify"],
+              "query": [{ "key": "upi_id", "value": "rahul.s@okhdfcbank" }]
+            }
+          }
+        },
+        {
+          "name": "Number to All UPI",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/upi/lookup-by-number?mobile_number=9876543210",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "upi", "lookup-by-number"],
+              "query": [{ "key": "mobile_number", "value": "9876543210" }]
+            }
+          }
+        },
+        {
+          "name": "IFSC Code Lookup",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/ifsc/info?ifsc=SBIN0000001",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "ifsc", "info"],
+              "query": [{ "key": "ifsc", "value": "SBIN0000001" }]
+            }
+          }
+        },
+        {
+          "name": "GSTIN to PAN",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/gstin/to-pan?gstin=07AAAAA0000A1Z5",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "gstin", "to-pan"],
+              "query": [{ "key": "gstin", "value": "07AAAAA0000A1Z5" }]
+            }
+          }
+        },
+        {
+          "name": "PAN to GSTIN",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/pan/to-gstin?pan=AAAAA0000A",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "pan", "to-gstin"],
+              "query": [{ "key": "pan", "value": "AAAAA0000A" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicle & Transportation",
+      "item": [
+        {
+          "name": "RTO Vehicle Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/rto/vehicle-info?vehicle_number=KL07AB1234",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "rto", "vehicle-info"],
+              "query": [{ "key": "vehicle_number", "value": "KL07AB1234" }]
+            }
+          }
+        },
+        {
+          "name": "FASTag & Vehicle Owner",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/vehicle/fastag?vehicle_number=DL10CE1234",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "vehicle", "fastag"],
+              "query": [{ "key": "vehicle_number", "value": "DL10CE1234" }]
+            }
+          }
+        },
+        {
+          "name": "Traffic Challan Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/rto/challan?vehicle_number=UP32DM6789",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "rto", "challan"],
+              "query": [{ "key": "vehicle_number", "value": "UP32DM6789" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Location & Devices",
+      "item": [
+        {
+          "name": "Indian Pincode Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/pincode/info?pincode=682001",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "pincode", "info"],
+              "query": [{ "key": "pincode", "value": "682001" }]
+            }
+          }
+        },
+        {
+          "name": "Phone Number Telecom Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/phone/info?phone_number=9876543210",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "phone", "info"],
+              "query": [{ "key": "phone_number", "value": "9876543210" }]
+            }
+          }
+        },
+        {
+          "name": "IMEI Device Specs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/v1/imei/info?imei=356938035643809",
+              "host": ["{{BASE_URL}}"],
+              "path": ["v1", "imei", "info"],
+              "query": [{ "key": "imei", "value": "356938035643809" }]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
